@@ -1,0 +1,104 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrolled Students</title>
+    <script type="text/javascript" src="myscript.js"></script>
+
+    <style>
+        /* 1. Page Setup */
+        body {
+            margin: 0;
+            padding: 50px;
+            font-family: 'Poppins', sans-serif;
+            background: #0f0c29; 
+            background: linear-gradient(135deg, #24243e, #302b63, #0f0c29);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            color: white;
+        }
+
+        /* 2. Glass Table Container */
+        .table-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse; /* Removes the double border look */
+            margin-top: 10px;
+        }
+
+        /* 3. Header Styling - Neon Accent */
+        th {
+            background: rgba(0, 223, 216, 0.2); /* Teal tint */
+            color: #00dfd8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 15px;
+            font-size: 14px;
+            border-bottom: 2px solid rgba(0, 223, 216, 0.3);
+        }
+
+        /* 4. Table Body Styling */
+        td {
+            padding: 15px;
+            background: transparent; /* Remove the old aliceblue */
+            color: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        /* Hover effect on rows */
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            transform: scale(1.01);
+            cursor: default;
+        }
+
+        /* Rounding the corners of the table */
+        tr:last-child td:first-child { border-bottom-left-radius: 15px; }
+        tr:last-child td:last-child { border-bottom-right-radius: 15px; }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="table-container">
+        <h2 style="text-align: center; background: linear-gradient(to right, #00dfd8, #ff0080); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Enrolled Students</h2>
+        
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email Id</th>
+                    <th>Course Name</th>
+                </tr>
+            </thead>
+            <tbody id="enrolledtable"></tbody>
+           
+        </table>
+    </div>
+
+    <script type="text/javascript">
+        window.onload = function(){
+            // Check if function exists before calling to prevent errors in preview
+            if (typeof showEnrolledStudents === "function") {
+                showEnrolledStudents();
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<html>
+    <head>
+        <script type="text/javascript" src="myscript.js"></script>
+
+        <style>
+            /* Reset and Dark Background */
+            body {
+                margin: 0;
+                padding: 50px;
+                font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+                background: #0f0c29; 
+                background: linear-gradient(135deg, #1f1c2c, #928dab);
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                color: white;
+            }
+
+            /* Glassmorphism Table Styling */
+            table {
+                background: rgba(255, 255, 255, 0.05) !important; /* Overriding inline black */
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                border-radius: 20px;
+                border-collapse: collapse;
+                overflow: hidden;
+                box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+                width: 100%;
+                max-width: 800px;
+            }
+
+            /* Header - Neon Purple Vibe */
+            tr[style*="background-color: lightblue"] {
+                background-color: rgba(121, 40, 202, 0.3) !important; /* Overriding lightblue */
+            }
+
+            th {
+                color: #e0aaff;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                padding: 20px;
+                font-size: 14px;
+                border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            }
+
+            /* Table Cells */
+            td {
+                background-color: rgba(255, 255, 255, 0.03) !important; /* Overriding aliceblue */
+                padding: 15px;
+                color: rgba(255, 255, 255, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.05) !important;
+                transition: background 0.3s ease;
+            }
+
+            /* Hover Effect */
+            tr:hover td {
+                background-color: rgba(255, 255, 255, 0.1) !important;
+                color: #fff;
+            }
+
+            /* Title styling (Targeting the body text if you add a heading) */
+            h2 {
+                margin-bottom: 30px;
+                font-weight: 800;
+                background: linear-gradient(to right, #ff0080, #7928ca);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+        </style>
+    
+    </head>
+    <body>
+        <table align="center" border="1" style="background-color: black;">
+            <tr align="center" style="background-color: lightblue;">
+                <th width="100">Course Id</th>
+                <th width="150">Course Name</th>
+                <th width="150">Trainer</th>
+                <th width="140">Duration in weeks</th>
+            </tr>
+
+            <tbody align="center" id="coursetable"></tbody> </table>
+
+
+        <script type="text/javascript">
+            window.onload = function(){
+                showCourses();
+            };
+        </script>
+    </body>
+</html>
