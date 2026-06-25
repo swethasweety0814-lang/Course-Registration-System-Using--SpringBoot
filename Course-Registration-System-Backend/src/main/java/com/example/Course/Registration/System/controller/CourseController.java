@@ -29,9 +29,9 @@ public class CourseController {
 
     // Register a course
     @PostMapping("/courses/register")
-    public String enrollCourse(@RequestParam("name") String name,
-                               @RequestParam("emailId") String emailId,
-                               @RequestParam("courseName") String courseName) {
+    public String enrollCourse(@RequestParam String name,
+                               @RequestParam String emailId,
+                               @RequestParam String courseName) {
         courseService.enrollCourse(name, emailId, courseName);
         return "Congratulations! " + name + " Enrollment Successful for " + courseName;
     }
